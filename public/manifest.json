@@ -1,0 +1,21 @@
+{
+  "name": "ONYX OPTION",
+  "short_name": "Onyx Option",
+  "description": "Professional Binary Trading Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e11",
+  "theme_color": "#0b0e11",
+  "icons": [
+    {
+      "src": "https://i.imghippo.com/files/Gtw3911Dmk.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://i.imghippo.com/files/Gtw3911Dmk.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

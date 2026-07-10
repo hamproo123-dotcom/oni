@@ -1,0 +1,78 @@
+                    <div className="flex p-1.5 bg-[#0e1014] rounded-2xl border border-white/5 mb-7">
+                      <button 
+                        onClick={() => setTradeMode('TIMER')}
+                        className={cn(
+                          "flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-500",
+                          tradeMode === 'TIMER' ? "bg-[#2a2d36] text-white shadow-[0_10px_25px_rgba(0,0,0,0.3)]" : "text-gray-500 hover:text-gray-300"
+                        )}
+                      >
+                        Timer
+                      </button>
+                      <button 
+                        onClick={() => setTradeMode('CLOCK')}
+                        className={cn(
+                          "flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-500",
+                          tradeMode === 'CLOCK' ? "bg-[#2a2d36] text-white shadow-[0_10px_25px_rgba(0,0,0,0.3)]" : "text-gray-500 hover:text-gray-300"
+                        )}
+                      >
+                        Clock
+                      </button>
+                    </div>
+
+                    {tradeMode === 'TIMER' ? (
+                      <div className="grid grid-cols-2 gap-4">
+                        {[
+                          { label: '1m', value: 60 },
+                          { label: '5m', value: 300 },
+                          { label: '10m', value: 600 },
+                          { label: '15m', value: 900 },
+                          { label: '30m', value: 1800 },
+                          { label: '23h', value: 82800 },
+                        ].map((dur) => (
+                          <button 
+                            key={dur.value}
+                            onClick={() => {
+                              setTimerDuration(dur.value);
+                              setIsDurationPopoverOpen(false);
+                            }}
+                            className={cn(
+                              "h-16 rounded-2xl font-black text-[15px] transition-all duration-300 border relative group overflow-hidden",
+                              timerDuration === dur.value 
+                                ? "bg-[#2a2d36] border-white/20 text-white shadow-inner" 
+                                : "bg-[#23262d] border-transparent text-gray-400 hover:bg-[#2a2d36] hover:text-white"
+                            )}
+                          >
+                            {dur.label}
+                            {timerDuration === dur.value && <div className="absolute bottom-0 left-0 w-full h-1 bg-emerald-500" />}
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="space-y-2.5 max-h-[300px] overflow-y-auto custom-scrollbar pr-1 scroll-smooth">
+                        {[1, 2, 3, 4, 5, 10, 15, 30, 45, 60].map(offset => {
+                           const now = Date.now() + serverTimeOffset;
+                           const msToNextMinute = 60000 - (now % 60000);
+                           const nextClose = msToNextMinute < 30000 ? now + msToNextMinute + 60000 : now + msToNextMinute;
+                           const expTime = nextClose + (offset - 1) * 60000;
+                           const isActive = clockOffset === offset;
+                           return (
+                             <button 
+                               key={offset}
+                               onClick={() => {
+                                 setClockOffset(offset);
+                                 setIsDurationPopoverOpen(false);
+                               }}
+                               className={cn(
+                                 "w-full h-14 px-6 rounded-2xl font-black flex items-center justify-between transition-all duration-300 border group",
+                                 isActive 
+                                   ? "bg-[#2a2d36] border-white/20 text-white shadow-inner" 
+                                   : "bg-[#23262d] border-transparent text-gray-400 hover:bg-[#2a2d36] hover:text-white"
+                               )}
+                             >
+                               <span className="text-sm tracking-tight">{formatWithOffset(expTime, 'HH:mm', timezoneOffset)}</span>
+                               <span className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 group-hover:opacity-100 transition-opacity">{formatWithOffset(expTime, 'dd/MM', timezoneOffset)}</span>
+                             </button>
+                           );
+                        })}
+                      </div>
+                    )}

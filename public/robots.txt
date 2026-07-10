@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /settings
+Disallow: /profile
+
+# Sitemaps
+Sitemap: https://ais-dev-ezqwp2mx4jr7o734pgd646-205299595395.asia-southeast1.run.app/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 1

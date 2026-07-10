@@ -1,0 +1,47 @@
+      <Helmet htmlAttributes={{ lang: language || 'en' }}>
+        <title>
+          {((view as string) === 'HOME') ? 'ONYX OPTION - Professional Binary Trading' :
+           ((view as string) === 'TRADING') ? 'Trading Terminal | ONYX OPTION' :
+           ((view as string) === 'PROFILE') ? 'My Profile & Account Settings | ONYX OPTION' :
+           ((view as string) === 'REFERRAL') ? 'Referral Program | ONYX OPTION' :
+           ((view as string) === 'PAY_ORDER') ? 'Secure Deposit & Payment | ONYX OPTION' :
+           ((view as string) === 'LEADERBOARD') ? 'Top Traders Leaderboard | ONYX OPTION' :
+           ((view as string) === 'CALENDAR') ? 'Economic Calendar | ONYX OPTION' :
+           ((view as string) === 'INFO_PAGE') ? `${infoPageTitle} | ONYX OPTION` :
+           `${view.charAt(0).toUpperCase() + view.slice(1).toLowerCase()} | ONYX OPTION`}
+        </title>
+        <meta name="description" content={
+          ((view as string) === 'HOME') ? 'ONYX OPTION - Professional binary trading platform with ultra-fast execution, advanced OTC charts, and 24/7 client support. বাংলাদেশের সেরা বাইনারি ট্রেডিং প্ল্যাটফর্ম।' :
+          ((view as string) === 'TRADING') ? 'Trade forex, crypto, and OTC assets live on ONYX OPTION. High payout ratios, custom technical indicators, and real-time interactive trading charts.' :
+          ((view as string) === 'PROFILE') ? 'Access and configure your personal profile settings, manage account security, activate 2FA, and review your verification status on ONYX OPTION.' :
+          ((view as string) === 'REFERRAL') ? 'Invite friends to ONYX OPTION and earn commission. Join our referral program, share your link, and get rewarded based on your trading volume.' :
+          ((view as string) === 'LEADERBOARD') ? 'Check the top-performing traders of ONYX OPTION. See recent trade volumes, net profit payouts, and compete for top ranks.' :
+          'Experience high-fidelity, lightning-fast binary trading options and advanced asset management tools with ONYX OPTION. 24/7 reliability.'
+        } />
+        
+        {/* Open Graph Tags for Social Media */}
+        <meta property="og:title" content={
+          ((view as string) === 'HOME') ? 'ONYX OPTION - Professional Binary Trading' :
+          `${view} | ONYX OPTION`
+        } />
+        <meta property="og:description" content="ONYX OPTION - Professional Binary Trading platform. Experience high-speed execution, advanced charting, and secure digital asset trading with 24/7 support." />
+        <meta property="og:url" content={window.location.origin + (((view as string) === 'HOME') ? '/' : `/${(view as string).toLowerCase()}`)} />
+        
+        {/* Multilingual SEO Tags */}
+        <link rel="alternate" hrefLang="en" href={`${window.location.origin}/?lang=en`} />
+        <link rel="alternate" hrefLang="bn" href={`${window.location.origin}/?lang=bn`} />
+        <link rel="alternate" hrefLang="x-default" href={`${window.location.origin}/`} />
+
+        <link rel="canonical" href={window.location.origin + (((view as string) === 'HOME') ? '/' : `/${(view as string).toLowerCase()}`)} />
+        
+        {/* Dynamic JSON-LD Schema based on View */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": ((view as string) === 'HOME' || (view as string) === 'TRADING') ? "WebPage" : "ProfilePage",
+            "name": ((view as string) === 'HOME') ? 'ONYX OPTION - Professional Binary Trading' : `${view} | ONYX OPTION`,
+            "description": ((view as string) === 'TRADING') ? 'Trade forex, crypto, and OTC assets live on ONYX OPTION.' : 'ONYX OPTION Platform Page',
+            "url": window.location.origin + (((view as string) === 'HOME') ? '/' : `/${(view as string).toLowerCase()}`)
+          })}
+        </script>
+      </Helmet>
